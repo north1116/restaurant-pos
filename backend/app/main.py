@@ -3,10 +3,11 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.routers import food_menus
+from app.routers import accounts, food_menus
 
 app = FastAPI(title="Restaurant POS")
 app.include_router(food_menus.router)
+app.include_router(accounts.router)
 
 
 @app.get("/api/health")

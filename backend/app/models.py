@@ -15,7 +15,6 @@ class TimestampMixin:
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
-
 class FoodMenu(TimestampMixin, Base):
     __tablename__ = "food_menus"
 
@@ -23,3 +22,11 @@ class FoodMenu(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(150))
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     is_available: Mapped[bool] = mapped_column(default=True)
+
+class Account(TimestampMixin, Base):
+    __tablename__ = "accounts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    fullname: Mapped[str] = mapped_column(String(150))
+    employee_code: Mapped[str] = mapped_column(String(20), unique=True)  # ใช้ login
+    is_active: Mapped[bool] = mapped_column(default=True)

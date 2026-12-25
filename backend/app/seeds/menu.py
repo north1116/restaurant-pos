@@ -8,7 +8,7 @@ from sqlalchemy import select
 from app.db import SessionLocal
 from app.models import FoodMenu
 
-DEFAULT_MENU_FILE = Path(__file__).parent / "seed_data" / "default_menu.json"
+DEFAULT_MENU_FILE = Path(__file__).parent / "data" / "default_menu.json"
 
 
 def load_menu(path: Path) -> list[dict]:

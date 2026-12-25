@@ -13,3 +13,12 @@ class FoodMenuOut(BaseModel):
     is_available: bool
     created_at: datetime
     updated_at: datetime
+
+class AccountOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    fullname: str
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
